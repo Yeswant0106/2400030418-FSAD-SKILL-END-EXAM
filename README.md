@@ -1,5 +1,7 @@
 # Transport API
 
+[![Transport API](https://github.com/Yeswant0106/2400030418-FSAD-SKILL-END-EXAM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/2400030418-FSAD-SKILL-END-EXAM/actions/workflows/ci.yml)
+
 Transport management exercise using Spring Boot and MySQL.
 
 ## Run locally
