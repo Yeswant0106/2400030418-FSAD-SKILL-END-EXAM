@@ -1,6 +1,5 @@
 package com.klef.fsad.exam.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.klef.fsad.exam.model.Transport;
@@ -10,8 +9,11 @@ import com.klef.fsad.exam.service.TransportService;
 @RequestMapping("/transport")
 public class TransportController 
 {
-    @Autowired
-    private TransportService service;
+    private final TransportService service;
+
+    public TransportController(TransportService service) {
+        this.service = service;
+    }
 
     // POST: Add Transport
     @PostMapping("/add")
@@ -19,7 +21,8 @@ public class TransportController
     {
         if (t.getTransportId() == null) 
         {
-            throw new RuntimeException("Transport ID must not be null");
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST, "Transport ID must not be null");
         }
         return service.addTransport(t);
     }

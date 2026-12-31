@@ -1,6 +1,5 @@
 package com.klef.fsad.exam.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.klef.fsad.exam.model.Transport;
 import com.klef.fsad.exam.repository.TransportRepository;
@@ -8,8 +7,11 @@ import com.klef.fsad.exam.repository.TransportRepository;
 @Service
 public class TransportService 
 {
-    @Autowired
-    private TransportRepository repo;
+    private final TransportRepository repo;
+
+    public TransportService(TransportRepository repo) {
+        this.repo = repo;
+    }
 
     public Transport addTransport(Transport t) 
     {
